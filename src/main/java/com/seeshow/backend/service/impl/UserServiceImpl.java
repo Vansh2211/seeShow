@@ -1,7 +1,9 @@
 package com.seeshow.backend.service.impl;
 
 import com.seeshow.backend.dto.user.UserProfileResponse;
+import com.seeshow.backend.dto.user.UpdateProfileRequest;
 import com.seeshow.backend.entity.User;
+import com.seeshow.backend.exception.BadRequestException;
 import com.seeshow.backend.exception.ResourceNotFoundException;
 import com.seeshow.backend.repository.UserRepository;
 import com.seeshow.backend.service.UserService;
@@ -32,6 +34,37 @@ public class UserServiceImpl implements UserService {
                 user.getEmail(),
                 user.getPhoneNumber(),
                 user.isEnabled()
+        );
+    }
+
+    @Override
+    @Transactional
+    public UserProfileResponse updateMyProfile(
+            String email,
+            UpdateProfileRequest request) {
+
+        User user = userRepository.findByEmail(email)
+                .orElseThrow(() ->
+                        new ResourceNotFoundException("User not found"));
+
+        // Check whether another user already owns this phone number
+        if (!user.getPhoneNumber().equals(request.phoneNumber())
+                && userRepository.existsByPhoneNumber(request.phoneNumber())) {
+            throw new BadRequestException("Phone number already exists");
+        }
+
+        user.setFirstName(request.firstName());
+        user.setLastName(request.lastName());
+        user.setPhoneNumber(request.phoneNumber());
+
+        User updatedUser = userRepository.save(user);
+
+        return new UserProfileResponse(
+                updatedUser.getFirstName(),
+                updatedUser.getLastName(),
+                updatedUser.getEmail(),
+                updatedUser.getPhoneNumber(),
+                updatedUser.isEnabled()
         );
     }
 }
