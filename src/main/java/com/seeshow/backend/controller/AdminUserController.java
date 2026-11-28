@@ -31,7 +31,7 @@ public class AdminUserController {
     @PatchMapping("/{id}/status")
     public ResponseEntity<AdminUserResponse> updateUserStatus(
             @PathVariable Long id,
-            @RequestParam @NotNull Boolean enabled) {
+            @RequestParam boolean enabled) {
 
         return ResponseEntity.ok(
                 userService.updateUserStatus(id, enabled)

@@ -70,7 +70,7 @@ public class UserServiceImpl implements UserService {
                         new ResourceNotFoundException("User not found"));
 
         // Check whether another user already owns this phone number
-        if (!user.getPhoneNumber().equals(request.phoneNumber())
+        if (!Objects.equals(user.getPhoneNumber(), request.phoneNumber())
                 && userRepository.existsByPhoneNumber(request.phoneNumber())) {
             throw new BadRequestException("Phone number already exists");
         }
