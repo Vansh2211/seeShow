@@ -7,6 +7,8 @@ import com.seeshow.backend.entity.Movie;
 import com.seeshow.backend.exception.ResourceNotFoundException;
 import com.seeshow.backend.repository.MovieRepository;
 import com.seeshow.backend.service.MovieService;
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.Pageable;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
@@ -43,11 +45,9 @@ public class MovieServiceImpl implements MovieService {
     }
 
     @Override
-    public List<MovieResponse> getAllMovies(){
-        return movieRepository.findAll()
-                .stream()
-                .map(this::mapToResponse)
-                .toList();
+    public Page<MovieResponse> getAllMovies(Pageable pageable){
+        return movieRepository.findAll(pageable)
+                .map(this::mapToResponse);
     }
 
     @Override

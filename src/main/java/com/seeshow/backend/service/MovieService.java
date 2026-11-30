@@ -2,6 +2,8 @@ package com.seeshow.backend.service;
 
 import com.seeshow.backend.dto.movie.MovieRequest;
 import com.seeshow.backend.dto.movie.MovieResponse;
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.Pageable;
 
 import java.util.List;
 
@@ -9,7 +11,7 @@ public interface MovieService {
 
     MovieResponse createMovie(MovieRequest request);
 
-    List<MovieResponse> getAllMovies();
+    Page<MovieResponse> getAllMovies(Pageable pageable);
 
     MovieResponse getMovieById(Long id);
 
