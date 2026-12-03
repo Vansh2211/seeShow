@@ -41,16 +41,30 @@ public class MovieController {
     //Get all movies - Public
     @GetMapping
     public ResponseEntity<Page<MovieResponse>> getAllMovies(
+            @RequestParam(required = false) String title,
+
+            @RequestParam(required = false) String genre,
+
+            @RequestParam(required = false) String language,
+
+            @RequestParam(required = false) String certification,
+
             @PageableDefault(size = 10,sort = "id",
                     direction = Sort.Direction.DESC)
             Pageable pageable) {
 
-        return ResponseEntity.ok(movieService.getAllMovies(pageable));
+        return ResponseEntity.ok(movieService.getAllMovies(
+                title,
+                genre,
+                language,
+                certification,
+                pageable
+        ));
     }
 
     //Get all movies by id - Public
     @GetMapping("/{id}")
-    public ResponseEntity<MovieResponse> getlMovieById(
+    public ResponseEntity<MovieResponse> getMovieById(
             @PathVariable Long id
     ){
         return ResponseEntity.ok(movieService.getMovieById(id));

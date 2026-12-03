@@ -7,8 +7,10 @@ import com.seeshow.backend.entity.Movie;
 import com.seeshow.backend.exception.ResourceNotFoundException;
 import com.seeshow.backend.repository.MovieRepository;
 import com.seeshow.backend.service.MovieService;
+import com.seeshow.backend.specification.MovieSpecification;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
+import org.springframework.data.jpa.domain.Specification;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
@@ -45,8 +47,43 @@ public class MovieServiceImpl implements MovieService {
     }
 
     @Override
-    public Page<MovieResponse> getAllMovies(Pageable pageable){
-        return movieRepository.findAll(pageable)
+    public Page<MovieResponse> getAllMovies(
+            String title,
+            String genre,
+            String language,
+            String certification,
+            Pageable pageable
+    ){
+        Specification<Movie> specification =
+                (root, query, criteriaBuilder) -> criteriaBuilder.conjunction();
+
+        if(title != null && !title.isBlank()){
+            specification = specification.and(
+                    MovieSpecification.hasTitle(title.trim())
+            );
+        }
+
+        if (genre != null && !genre.isBlank()) {
+            specification = specification.and(
+                    MovieSpecification.hasGenre(genre.trim())
+            );
+        }
+
+        if (language != null && !language.isBlank()) {
+            specification = specification.and(
+                    MovieSpecification.hasLanguage(language.trim())
+            );
+        }
+
+        if (certification != null && !certification.isBlank()) {
+            specification = specification.and(
+                    MovieSpecification.hasCertification(
+                            certification.trim()
+                    )
+            );
+        }
+
+        return movieRepository.findAll(specification,pageable)
                 .map(this::mapToResponse);
     }
 

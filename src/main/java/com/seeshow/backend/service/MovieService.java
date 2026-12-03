@@ -11,7 +11,13 @@ public interface MovieService {
 
     MovieResponse createMovie(MovieRequest request);
 
-    Page<MovieResponse> getAllMovies(Pageable pageable);
+    Page<MovieResponse> getAllMovies(
+            String title,
+            String genre,
+            String language,
+            String certification,
+            Pageable pageable
+    );
 
     MovieResponse getMovieById(Long id);
 
